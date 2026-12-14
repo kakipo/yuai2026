@@ -9,9 +9,9 @@
     }
   },
   "market": {
-    "silver": 268.51,
+    "silver": 264.11,
     "source": "田中貴金属（銀・店頭小売価格・税込）",
-    "sourceUpdated": "2026/12/12"
+    "sourceUpdated": "2026/12/14"
   },
   "spot": {
     "silver": 224.37,
