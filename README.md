@@ -34,9 +34,9 @@
 
 - **鋳造相場**: Seaforce（加工net）の[鋳造料金表](https://www.kakounet.com/cast/cast/price.html) SV925/950（税込・円/g）→ シルバー地金単価へ自動反映
 - **一般相場**: [田中貴金属](https://gold.tanaka.co.jp/commodity/souba/) 銀 店頭小売価格（税込・円/g）→ チャート用
-  ※2026-10-23 以降、先方のアクセス制限（GitHub Actions のIP帯に HTTP 503）により取得停止中。
-  1日1回だけ軽く試行し、復活したら自動で記録を再開します（取得できなくてもビルドは失敗扱いにしない）。
-- **銀スポット**: Yahoo Finance chart API の銀価格（USD/オンス、`XAGUSD=X`→`SI=F` の順で試行）×
+  ※2026-10-23〜10-30 は先方のアクセス制限（GitHub Actions のIP帯に HTTP 503）で取得できず、10-31 に復旧しました。
+  再発に備え1回だけ試行し、取得できなくてもビルドは失敗扱いにしません（取得できた日だけ記録）。
+- **銀スポット**: Yahoo Finance chart API の銀価格（USD/オンス、`SI=F`→`XAGUSD=X` の順で試行）×
   [Frankfurter API](https://frankfurter.dev/)（ECB公式 USD/JPY）から換算した 円/g（税抜）→ チャート用。
   履歴ごと取得し、欠けている日付へ自動バックフィルします。
   ※GitHub Actions のIPからは stooq（回数制限）と LBMA（403）は利用不可だったため、この構成。

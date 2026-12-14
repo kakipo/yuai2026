@@ -88,11 +88,15 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: '.'
+          # 再実行時に前回試行のアーティファクトと名前が衝突しないよう試行回数を付ける
+          name: github-pages-${{ github.run_attempt }}
       # Pages デプロイは稀に一過性で失敗するため、失敗したら待って1回リトライ。
       - name: Deploy to GitHub Pages
         id: deployment
         continue-on-error: true
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
       - name: Wait before retry
         if: steps.deployment.outcome == 'failure'
         run: sleep 20
@@ -100,6 +104,8 @@ jobs:
         id: deployment_retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
 
       # 更新が失敗していたらジョブを失敗にする（GitHubが失敗メールを送る）。
       # デプロイは上で完了済みなので、サイト自体は最新（or前回）値で更新される。

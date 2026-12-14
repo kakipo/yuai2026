@@ -30,12 +30,16 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: '.'
+          # 再実行時に前回試行のアーティファクトと名前が衝突しないよう試行回数を付ける
+          name: github-pages-${{ github.run_attempt }}
       # GitHub Pages のデプロイは稀に "Deployment failed, try again later." で
       # 一過性に失敗するため、失敗したら少し待って1回だけリトライする。
       - name: Deploy to GitHub Pages
         id: deployment
         continue-on-error: true
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
       - name: Wait before retry
         if: steps.deployment.outcome == 'failure'
         run: sleep 20
@@ -43,3 +47,5 @@ jobs:
         id: deployment_retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
