@@ -11,8 +11,10 @@
   - 鋳造相場＝Seaforce SV925/950、一般相場＝田中貴金属 銀（いずれも税込・円/g）、
     銀スポット＝Yahoo Finance 銀価格×ECB USD/JPY（Frankfurter API）の換算（税抜・円/g、履歴へ自動バックフィル）。
     ※GitHub Actions のIPからは stooq（回数制限）・LBMA（403）は使えない（2026-10に検証済み）。Frankfurter は実績あり。
-  - 田中貴金属は 2026-10-23 以降 GitHub Actions のIPに HTTP 503（アクセス制限）で取得不能。
-    1日1回だけ試行して復活したら自動再開。田中の失敗ではビルドを失敗扱いにしない。
+  - 田中貴金属は 2026-10-23〜10-30 に GitHub Actions のIPへ HTTP 503（アクセス制限）を返していた（10-31 復旧）。
+    再発に備え1回だけ試行し、田中の失敗ではビルドを失敗扱いにしない。
+  - Yahoo の `XAGUSD=X` は 2026-12 時点で HTTP 404。`SI=F`（COMEX先物）を先に試す。
+  - デプロイのアーティファクト名は `github-pages-<run_attempt>`。再実行時の名前衝突（Multiple artifacts）を避けるため。
   - `yuai2026/prices.json`＝最新値、`yuai2026/prices-history.json`＝日次の時系列（チャート用）。
   - チャートは Chart.js（CDN）で3系列（鋳造・一般・スポット）を重ねて表示。
     鋳造・一般は導入日（2026-06-27）から日次蓄積、スポットは履歴へ自動バックフィル。取得できなかった日は欠測として記録しない。

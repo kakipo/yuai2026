@@ -7,8 +7,8 @@
 # 系列:
 #   - 鋳造相場 (casting): Seaforce(加工net) SV925/950 地金単価（税込・円/g）
 #   - 一般相場 (market):  田中貴金属 銀 店頭小売価格（税込・円/g）
-#       ※2026-10-23 以降、GitHub Actions のIP帯には HTTP 503 を返すため取得不能。
-#         1日1回だけ試行し、復活したら自動で記録を再開する（失敗しても異常扱いしない）。
+#       ※2026-10-23〜10-30 は GitHub Actions のIP帯に HTTP 503 を返して取得不能だった（10-31 に復旧）。
+#         再発に備え1回だけ試行し、失敗しても異常扱いしない（取得できた日だけ記録）。
 #   - 銀スポット (spot): Yahoo Finance の銀価格（USD/トロイオンス）× ECB 公式レート
 #       （Frankfurter API の USD/JPY）から換算した 円/g（税抜）。
 #       どちらも履歴ごと取得して自動バックフィルする。
@@ -34,8 +34,8 @@ TANAKA_URL    = "https://gold.tanaka.co.jp/commodity/souba/"
 # スポット履歴の取得開始日（ツールの履歴開始に合わせる）
 SPOT_FROM_DATE = "2026-06-01"
 # Yahoo Finance chart API（銀価格・USD/トロイオンス）。シンボルは順に試す
-# （XAGUSD=X: スポット、SI=F: COMEX先物。前者が取れない環境向けのフォールバック）。
-YAHOO_AG_SYMBOLS = ["XAGUSD=X", "SI=F"].freeze
+# （SI=F: COMEX先物、XAGUSD=X: スポット。2026-12 時点で XAGUSD=X は HTTP 404 のため SI=F を先に試す）。
+YAHOO_AG_SYMBOLS = ["SI=F", "XAGUSD=X"].freeze
 
 def yahoo_chart_url(symbol)
   "https://query1.finance.yahoo.com/v8/finance/chart/#{symbol}?range=1y&interval=1d"
@@ -220,9 +220,9 @@ def main
     casting_date = parse_casting_date(html) rescue ""
   end
 
-  # 田中はブロック中が常態のため1回だけ試行（復活検知用）。失敗しても異常としない。
+  # 田中は過去にIPブロックされたことがあるため1回だけ試行。失敗しても異常としない。
   market = market_date = nil
-  if (html = try_fetch("Tanaka（取得不能が続いても正常動作）") { fetch_html(TANAKA_URL, tries: 1) })
+  if (html = try_fetch("Tanaka（失敗してもビルドは正常扱い）") { fetch_html(TANAKA_URL, tries: 1) })
     market      = try_fetch("Tanaka parse") { parse_market_silver(html) }
     market_date = parse_market_date(html) rescue ""
   end
