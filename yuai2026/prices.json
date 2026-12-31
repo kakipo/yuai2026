@@ -2,20 +2,20 @@
   "source": "https://www.kakounet.com/cast/cast/price.html",
   "note": "地金単価は税込・目安。実際の請求は仕上がり時の相場によります。",
   "sourceUpdated": "2026/12/25",
-  "fetchedAt": "2026-12-30",
+  "fetchedAt": "2026-12-31",
   "metals": {
     "silver": {
       "metal": 398
     }
   },
   "market": {
-    "silver": 261.91,
+    "silver": 253.33,
     "source": "田中貴金属（銀・店頭小売価格・税込）",
-    "sourceUpdated": "2026/12/29"
+    "sourceUpdated": "2026/12/30"
   },
   "spot": {
-    "silver": 216.16,
+    "silver": 212.41,
     "source": "銀スポット（Yahoo Finance 銀価格 × ECB USD/JPY 換算・税抜・円/g）",
-    "sourceUpdated": "2026-12-29"
+    "sourceUpdated": "2026-12-30"
   }
 }
